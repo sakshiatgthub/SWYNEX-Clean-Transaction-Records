@@ -1,0 +1,139 @@
+
+# Clean-Transaction-Records
+
+## Project Details
+
+This is Task 1 of my SWYNEX Data Analytics Internship. Cleaned 500+ transaction records. 
+
+## Summary
+
+A python pipeline that cleans transaction records,quarantine invalid records and validates the output into a csv file.
+
+##  Project Structure
+
+data/
+
+│   ├── retail-sales-raw.csv
+
+│   ├── retail-sales-clean.csv
+│   └── quality_log.csv
+├── notebooks/
+│   └── cleaning_pipeline.ipynb
+├── tests/
+│   └── test_runner.py
+└── README.md
+
+## Delivarables
+
+--- 'retail-sales-clean.csv' : includes all valid non returned records.
+
+--- 'returned_df' : includes all returned (returned==1) records.
+
+--- 'quality log' : includes quarantined rows.(missing unit_price values and invalid date)
+
+
+## Getting Started
+
+1. Clone the repo and create a virtual environment.
+
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Run the cleaning notebook or script
+
+## Steps
+
+#### Step 1: Data discovering.
+
+* There are total 525 records in the given dataset.
+
+* shape of data: (525,8).
+
+* There are total 8 columns, out of which 3 columns consists of numeric data.
+
+* Initially, there are 10 null values and 25 duplicate records.
+
+
+#### Step 2: Data Cleaning.
+
+   1. Inspect duplicate values.
+
+  * Number of records:525.
+  * Number of rows after deduplication:500.
+  * Total number of duplicate rows:25.
+
+    2. Date parsing:Change the data type of date column.(from object to datetime.)
+
+  * Initially, the date column was a object. 
+  
+  * Changed the type using pd.to_datetime(data['date'],format='%Y-%m-%d',errors='coerce').
+  * Using errors='coerce' converts invalid dates to a null value.It handles invalid parsing 'coerce' sets errors to NaT.
+
+    3. Trim category labels.
+
+Trimmed category labels using str.strip(), for data standardization.
+
+
+    4. Handling null values.
+
+* Invalid dates: Now,after date parsing some columns with invalid date are now converted to a NaT (null values).
+
+* Total null date values:
+data['date'].isnull().sum()--> 10 null/ invalid dates.
+
+* Total null unit_prices:
+data['unit_price'].isnull().sum()--> 8 null/ missing values.
+
+* These values are stored as quarantine rows,
+keeping the raw data unchanged.
+
+* created a quarantine_mask instead of deleting the values.
+
+#### Step 3:
+
+ Calculated revenue for valid non returned rows:
+
+ revenue=quantity*unit_price
+
+  returned_df = clean_df[clean_df['returned'] == 1].copy()
+
+  clean_df=clean_df[clean_df['returned']==0].copy()
+
+  clean_df['revenue']=clean_df['quantity']*clean_df['unit_price']
+
+
+#### Step 4:
+
+#### ROW RECONCILATION
+
+* to prove that no rows were lost or double counted.
+
+* to verify that total row count sums up all the non valid brackets
+
+#### Rows(raw data)=Exact duplicated rows + quarantined rows + non valid rows(returned==1) + accepted rows
+
+
+if row_count!=total_reconciled:
+
+    print(f"MISMATCH. Total rows in raw data {row_count} is not eqaul to Total reconciled rows {total_reconciled}.")
+
+else:
+
+    print(f"MATCH. Total rows in raw data {row_count} is eqaul to Total reconciled rows {total_reconciled}.")
+
+
+
+
+#### OUTPUT:
+
+Total Rows:525.
+
+Quarantined rows:17.
+
+Number of duplicate rows:25.
+
+Total clean rows:444.
+
+MATCH. Total rows in raw data 525 is eqaul to Total reconciled rows 525.
