@@ -110,6 +110,9 @@ A python pipeline that cleans transaction records, quarantine invalid records an
 
   * Created a quarantine_mask instead of deleting the values.
 
+  <img width="672" height="322" alt="image" src="https://github.com/user-attachments/assets/dd76967e-71c3-4513-bed0-2f9db8c8c36c" />
+
+
 #### Step 3:
 
  Calculated revenue for valid non returned rows:
@@ -123,8 +126,6 @@ A python pipeline that cleans transaction records, quarantine invalid records an
 
   clean_df['revenue']=clean_df['quantity']*clean_df['unit_price']
 ```
-
-<img width="672" height="322" alt="image" src="https://github.com/user-attachments/assets/dd76967e-71c3-4513-bed0-2f9db8c8c36c" />
 
 #### Step 4:
 
