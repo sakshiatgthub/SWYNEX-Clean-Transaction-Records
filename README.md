@@ -16,21 +16,6 @@ A python pipeline that cleans transaction records, quarantine invalid records an
 
 ---
 
-##  Project Structure
-
-│ retail-sales-raw.csv |
-
-|---------|
-
-│retail-sales-clean.csv |
-│quality_log.csv |
-├── notebooks/ cleaning_pipeline.ipynb|
-├── tests/
-│   └── test_runner.py |
-└── README.md|
-
----
-
 ## Delivarables
 
 --- 'retail-sales-clean.csv' : includes all valid non returned records.
@@ -41,9 +26,26 @@ A python pipeline that cleans transaction records, quarantine invalid records an
 
 ---
 
-## Data Set Used
+## Dataset Used
 
+* **Source:** [retail-sales-raw.csv](https://link-to-your-dataset.com) .
+* **Size:** 525 rows × 8 columns
+* **Format:** CSV
 
+---
+
+### Data Dictionary
+
+| Column Name | Data Type | Description | Example |
+| :--- | :--- | :--- | :--- |
+| `order_id` | String | Unique identifier for each transaction | `ORD-0073` |
+| `order_date` | Date | Date of purchase (`YYYY-MM-DD`) | `2026-01-10` |
+| `region` | String | fictional practice value | North region |
+| `Category` | String | Category; fictional practice value | Office |
+| `quantity` | Integer |	Quantity; fictional practice value | 4 |
+| `unit_price` | Float | Price per item in RS | `250` |
+| `unit_cost` | Float  | Unit cost; fictional practice value | 202.37 |
+| `returned` | Integer | Return status (`0` = Kept, `1` = Returned) | `0` |
 
 ---
 
