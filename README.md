@@ -74,6 +74,8 @@ A python pipeline that cleans transaction records, quarantine invalid records an
 
 * Initially, there are 10 null values and 25 duplicate records.
 
+<img width="750" height="459" alt="Screenshot 2026-12-18 183247" src="https://github.com/user-attachments/assets/ea8662b0-a607-424f-bf0e-4f93b6e5333c" />
+
 
 #### Step 2: Data Cleaning.
 
@@ -96,17 +98,17 @@ A python pipeline that cleans transaction records, quarantine invalid records an
 
   4. Handling null values.
 
-* Invalid dates: Now,after date parsing some columns with invalid date are now converted to a NaT (null values).
+  * Invalid dates: Now,after date parsing some columns with invalid date are now converted to a NaT (null values).
 
-* Total null date values:
+  * Total null date values:
   data['date'].isnull().sum()--> 10 null/ invalid dates.
 
-* Total null unit_prices:
+  * Total null unit_prices:
   data['unit_price'].isnull().sum()--> 8 null/ missing values.
 
-* These values are stored as quarantine rows,keeping the raw data unchanged.
+  * These values are stored as quarantine rows,keeping the raw data unchanged.
 
-* Created a quarantine_mask instead of deleting the values.
+  * Created a quarantine_mask instead of deleting the values.
 
 #### Step 3:
 
